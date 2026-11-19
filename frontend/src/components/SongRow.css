@@ -1,0 +1,47 @@
+.song-row {
+    display: grid;
+    grid-template-columns: 4fr 2fr 2fr 1fr;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+
+.song-basics {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.song-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;;
+    gap: 7px;
+}
+
+.song-title {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.song-artist {
+    font-size: 14px;
+    color: #999;
+}
+
+.song-album {
+    font-size: 14px;
+    color: #999;
+}
+
+.song-duration {
+    font-size: 14px;
+    color: #999;
+}
+
+.editField {
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}

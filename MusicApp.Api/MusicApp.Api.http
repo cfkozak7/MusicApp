@@ -1,0 +1,11 @@
+@MusicApp.Api_HostAddress = http://localhost:5015
+
+GET {{MusicApp.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{MusicApp.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
