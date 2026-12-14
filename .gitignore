@@ -1,0 +1,25 @@
+# .NET build output and IDE files
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# Local application data
+*.db
+*.db-shm
+*.db-wal
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+**/appsettings.Local.json
+
+# Operating-system files
+.DS_Store
+Thumbs.db
