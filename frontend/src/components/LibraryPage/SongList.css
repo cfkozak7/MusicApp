@@ -1,0 +1,20 @@
+.search-bar {
+    max-width: 360px;
+    margin-bottom: 16px;
+}
+
+.song-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.empty-library {
+    margin: 0;
+    padding: 28px 20px;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-md);
+    color: var(--ink-muted);
+    background: var(--surface-muted);
+    text-align: center;
+}

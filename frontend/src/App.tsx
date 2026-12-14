@@ -1,80 +1,24 @@
-import { useEffect, useState } from 'react'
-
 import './App.css'
-import SongList from './components/SongList'
-import type { Song } from './types/Song'
-import AddSongForm from './components/AddSongForm'
+import AppLayout from './components/AppLayout'
+import { Navigate, Route, Routes } from 'react-router'
+import LibraryPage from './components/LibraryPage/LibraryPage'
+import PlaylistListPage from './components/PlaylistListPage/PlaylistListPage'
+import PlaylistPage from './components/PlaylistPage/PlaylistPage'
 
 function App() {
-  const [songs, setSongs] = useState<Song[]>([]);
-
-  useEffect(() => {
-    async function fetchSongs() {
-      const response = await fetch('/api/songs');
-      const songsFromApi: Song[] = await response.json();
-
-      if (!response.ok) {
-      throw new Error('Failed to fetch songs');
-    }
-      setSongs(songsFromApi);
-    }
-    
-    fetchSongs();
-  }, []);
-  
-  
-  async function handleDeleteSong(id: number) {
-    const response = await fetch(`/api/songs/${id}`, {
-      method: 'DELETE',
-    });
-
-    if (!response.ok) {
-      throw new Error('Failed to delete song');
-    }
-
-    setSongs(currentSongs => currentSongs.filter(song => song.id !== id));
-  }
-
-  async function handleEditSong(editedSong: Song) {
-    const response = await fetch(`/api/songs/${editedSong.id}`, {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(editedSong),
-    });
-
-    if (!response.ok) {
-      throw new Error('Failed to edit song');
-    }
-
-    setSongs(currentSongs => currentSongs.map(song => song.id === editedSong.id ? editedSong : song));
-  }
-
-  async function handleAddSong(song: Omit<Song, 'id'>) {
-    const response = await fetch('/api/songs', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(song),
-    });
-
-    if (!response.ok) {
-      throw new Error('Failed to add song');
-    }
-
-    const createdSong: Song = await response.json();
-
-    setSongs(currentSongs => [...currentSongs, createdSong]);
-  }
-
   return (
-    <>
-      <AddSongForm onAddSong={handleAddSong} />
-      <SongList songs={songs} onDeleteSong={handleDeleteSong} onEditSong={handleEditSong} />
-    </>
-  );
+    <Routes>
+      <Route element={<AppLayout />}>
+        <Route 
+          path="/"
+          element={<Navigate to="/library" replace />}
+        />
+        <Route path="/library" element={<LibraryPage />} />
+        <Route path="/playlists" element={<PlaylistListPage />} />
+        <Route path="/playlists/:id" element={<PlaylistPage />} />
+      </Route>
+    </Routes>
+  )
 }
 
 export default App

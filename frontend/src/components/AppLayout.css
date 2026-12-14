@@ -1,0 +1,26 @@
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    background: var(--paper);
+    border: 1px solid var(--line);
+}
+
+.main-content {
+    flex: 1;
+    width: 0;
+    padding: clamp(24px, 5vw, 64px);
+    min-width: 0;
+    background: var(--surface);
+}
+
+@media (max-width: 760px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .main-content {
+        width: auto;
+        padding: 28px 20px 44px;
+    }
+}
+

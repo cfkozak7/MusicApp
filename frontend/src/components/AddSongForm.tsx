@@ -18,7 +18,7 @@ export default function AddSongForm({ onAddSong }: AddSongFormProps) {
         try {
             await onAddSong({
                 title: title,
-                artist: artist,
+                artists: artist,
                 album: album,
                 duration: duration
             });
@@ -34,7 +34,9 @@ export default function AddSongForm({ onAddSong }: AddSongFormProps) {
 
     return (
         <div className="add-song-form">
-            <h2>Add New Song</h2>
+            <div className="add-song-heading">
+                <h2>Add New Song</h2>
+            </div>
             <form className="song-form" onSubmit={handleSubmit}>
                 <div className="form-field">
                     <label htmlFor="title">Title</label>
@@ -80,7 +82,7 @@ export default function AddSongForm({ onAddSong }: AddSongFormProps) {
                         onChange={(event) => setDuration(Number(event.target.value))}
                     />
                 </div>
-                <button type="submit">Add Song</button>
+                <button className="button button-primary" type="submit">Add Song</button>
             </form>
         </div>
     );

@@ -1,9 +1,0 @@
-.song-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.search-bar {
-    margin-bottom: 16px;
-}

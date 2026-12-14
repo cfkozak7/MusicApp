@@ -1,0 +1,33 @@
+.library-page {
+    width: min(100%, 920px);
+    margin: 0 auto;
+}
+
+.library-list-section {
+    margin-top: 44px;
+}
+
+.library-list-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.library-list-heading h2 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: -0.03em;
+}
+
+.song-count {
+    color: var(--ink-muted);
+    font-family: var(--font-ui);
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .library-header { margin-bottom: 28px; }
+    .library-list-heading { align-items: start; flex-direction: column; gap: 4px; }
+}
