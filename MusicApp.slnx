@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/backend/">
     <Project Path="backend/MusicApp.Api/MusicApp.Api.csproj" />
+    <Project Path="backend/MusicApp.Api.Tests/MusicApp.Api.Tests.csproj" />
   </Folder>
 </Solution>

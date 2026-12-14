@@ -12,4 +12,5 @@ public class PlaylistSong
     public Song Song { get; set; } = null!;
 
     public int Position { get; set; }
+    public SongTier? Tier { get; set; }
 }
