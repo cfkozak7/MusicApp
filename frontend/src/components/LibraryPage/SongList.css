@@ -9,6 +9,27 @@
     gap: 10px;
 }
 
+.song-list-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) 64px 148px;
+    gap: 16px;
+    padding: 0 16px;
+    color: var(--ink-muted);
+    font-family: var(--font-ui);
+    font-size: 13px;
+}
+
+.song-column-duration { text-align: right; }
+
+@media (min-width: 701px) and (max-width: 1100px) {
+    .song-list-columns { grid-template-columns: minmax(0, 1fr) 64px 148px; gap: 12px; }
+    .song-column-album { display: none; }
+}
+
+@media (max-width: 700px) {
+    .song-list-columns { display: none; }
+}
+
 .empty-library {
     margin: 0;
     padding: 28px 20px;

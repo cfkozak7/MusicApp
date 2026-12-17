@@ -3,8 +3,11 @@
     text-decoration: none;
 }
 
-.playlist-name-link:hover .playlist-name {
+.playlist-name-link:hover .playlist-name,
+.playlist-name-link:focus-visible .playlist-name {
     color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 .playlist-row {
@@ -47,7 +50,7 @@
     background: transparent;
     cursor: pointer;
     font-family: var(--font-ui);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
 }
 

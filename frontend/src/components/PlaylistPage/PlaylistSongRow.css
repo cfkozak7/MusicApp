@@ -90,14 +90,81 @@
     color: var(--danger);
 }
 
+.playlist-song-list .playlist-song-row {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) 44px 124px 76px;
+    gap: 16px;
+    padding: 12px 16px;
+}
+
+.playlist-song-list .playlist-song-details {
+    line-height: 1.4;
+}
+
+.playlist-song-list .playlist-song-album,
+.playlist-song-list .playlist-song-artist {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.playlist-song-list .playlist-song-duration {
+    font-variant-numeric: tabular-nums;
+}
+
+.playlist-song-list .playlist-song-tier {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+}
+
+.playlist-song-list .playlist-song-tier select,
+.playlist-song-list .playlist-song-actions button {
+    min-height: 34px;
+    width: 100%;
+}
+
+.playlist-song-list .playlist-song-tier-error {
+    grid-column: 1 / -1;
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+    .playlist-song-list .playlist-song-row {
+        grid-template-columns: minmax(0, 1fr) 44px 124px 76px;
+        gap: 12px;
+    }
+
+    .playlist-song-list .playlist-song-details { grid-column: 1; grid-row: 1; }
+    .playlist-song-list .playlist-song-album { grid-column: 1; grid-row: 2; }
+    .playlist-song-list .playlist-song-duration { grid-column: 2; grid-row: 1 / span 2; }
+    .playlist-song-list .playlist-song-tier { grid-column: 3; grid-row: 1 / span 2; }
+    .playlist-song-list .playlist-song-actions { grid-column: 4; grid-row: 1 / span 2; }
+}
+
 @media (max-width: 700px) {
     .playlist-song-row {
         grid-template-columns: minmax(0, 1fr) auto;
         gap: 10px;
     }
 
-    .playlist-song-album { display: none; }
-    .playlist-song-duration { grid-column: 1; grid-row: 2; text-align: left; }
+    .playlist-song-album { grid-column: 1 / -1; grid-row: 2; }
+    .playlist-song-duration { grid-column: 2; grid-row: 1; text-align: right; }
     .playlist-song-tier { grid-column: 1; grid-row: 3; }
-    .playlist-song-actions { grid-column: 2; grid-row: 1 / span 3; }
+    .playlist-song-actions { grid-column: 2; grid-row: 3; }
+
+    .playlist-song-list .playlist-song-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 12px;
+    }
+
+    .playlist-song-list .playlist-song-tier {
+        width: 124px;
+    }
+
+    .playlist-song-list .playlist-song-title,
+    .playlist-song-list .playlist-song-artist,
+    .playlist-song-list .playlist-song-album {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
 }

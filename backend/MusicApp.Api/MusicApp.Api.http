@@ -1,11 +1,22 @@
-@MusicApp.Api_HostAddress = http://localhost:5260
+@host = http://localhost:5260
+@playlistId = 1
 
-GET {{MusicApp.Api_HostAddress}}/openapi/v1.json
+### List library songs
+GET {{host}}/api/songs
 Accept: application/json
 
-###
-
-GET {{MusicApp.Api_HostAddress}}/weatherforecast/
+### List local playlists
+GET {{host}}/api/playlists
 Accept: application/json
 
-###
+### Get a playlist (use an existing playlistId)
+GET {{host}}/api/playlists/{{playlistId}}
+Accept: application/json
+
+### List playlist songs and tiers
+GET {{host}}/api/playlists/{{playlistId}}/songs
+Accept: application/json
+
+### List Spotify playlists (requires a connected account)
+GET {{host}}/api/spotify/playlists
+Accept: application/json

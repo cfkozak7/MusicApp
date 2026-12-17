@@ -11,7 +11,7 @@
     display: flex;
     align-items: start;
     justify-content: space-between;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
 }
 
 .add-song-heading h2 {
@@ -34,17 +34,30 @@
 .form-field label {
     color: var(--ink-muted);
     font-family: var(--font-ui);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
 }
 
 .form-field input {
+    min-height: 44px;
     width: 100%;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-sm);
     padding: 10px 12px;
     color: var(--ink);
     background: var(--surface);
+}
+
+.song-form > button[type="submit"] {
+    grid-column: 1 / -1;
+    justify-self: end;
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .song-form > button[type="submit"] { width: 100%; }
 }
 
 .form-field input::placeholder {

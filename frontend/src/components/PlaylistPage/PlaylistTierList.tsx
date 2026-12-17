@@ -1,6 +1,7 @@
 import { useState, type DragEvent } from "react";
 import type { Song, SongTier } from "../../types/Song";
 import PlaylistSongRow from "./PlaylistSongRow";
+import TierSongRows from "./TierSongRows";
 
 interface PlaylistTierListProps {
     songs: Song[];
@@ -69,7 +70,6 @@ export default function PlaylistTierList({
         <section className="playlist-tier-section" aria-labelledby="playlist-tier-heading">
             <div className="playlist-tier-heading">
                 <h2 id="playlist-tier-heading">Tier List</h2>
-                <span>Ranked by you</span>
             </div>
             {dragError && <p className="playlist-tier-error" role="alert">{dragError}</p>}
             <div className="playlist-tier-list">
@@ -86,14 +86,13 @@ export default function PlaylistTierList({
                             onDrop={(event) => handleDrop(event, tier)}
                         >
                             <div className="playlist-tier-label">
-                                <span className="playlist-tier-letter" aria-hidden="true">{tier === 'Unrated' ? '?' : tier}</span>
+                                <h3 className="playlist-tier-letter" id={`playlist-tier-${tier.toLowerCase()}-heading`}>{tier}</h3>
                                 <div>
-                                    <h3 id={`playlist-tier-${tier.toLowerCase()}-heading`}>{tier}</h3>
                                     <span>{tierSongs.length} {tierSongs.length === 1 ? 'song' : 'songs'}</span>
                                 </div>
                             </div>
-                            <div className="playlist-tier-songs">
-                                {tierSongs.map((song) => (
+                            <TierSongRows label={`${tier} songs`}>
+                                    {tierSongs.map((song) => (
                                     <PlaylistSongRow
                                         key={song.id}
                                         song={song}
@@ -105,9 +104,8 @@ export default function PlaylistTierList({
                                         onDragStart={handleDragStart}
                                         onDragEnd={handleDragEnd}
                                     />
-                                ))}
-                                {tierSongs.length === 0 && <p className="playlist-tier-empty">No songs here yet.</p>}
-                            </div>
+                                    ))}
+                            </TierSongRows>
                         </section>
                     );
                 })}

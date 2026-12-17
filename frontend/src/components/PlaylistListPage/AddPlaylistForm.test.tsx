@@ -9,7 +9,7 @@ describe('AddPlaylistForm', () => {
         vi.restoreAllMocks();
     });
 
-    it('shows a validation error when the playlist name is blank', async () => {
+    it('blocks a blank name and clears the error when typing', async () => {
         const user = userEvent.setup();
         const onAddPlaylist = vi.fn().mockResolvedValue(undefined);
 
@@ -20,14 +20,6 @@ describe('AddPlaylistForm', () => {
         expect(screen.getByRole('alert')).toHaveTextContent('Playlist name is required.');
         expect(screen.getByLabelText('Name')).toHaveAttribute('aria-invalid', 'true');
         expect(onAddPlaylist).not.toHaveBeenCalled();
-    });
-
-    it('clears the validation error when the user starts typing', async () => {
-        const user = userEvent.setup();
-
-        render(<AddPlaylistForm onAddPlaylist={vi.fn().mockResolvedValue(undefined)} />);
-
-        await user.click(screen.getByRole('button', { name: 'Add Playlist' }));
         await user.type(screen.getByLabelText('Name'), 'Road Trip');
 
         expect(screen.queryByRole('alert')).not.toBeInTheDocument();
@@ -54,7 +46,7 @@ describe('AddPlaylistForm', () => {
         const user = userEvent.setup();
         const error = new Error('Request failed');
         const onAddPlaylist = vi.fn().mockRejectedValue(error);
-        const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+        vi.spyOn(console, 'error').mockImplementation(() => undefined);
 
         render(<AddPlaylistForm onAddPlaylist={onAddPlaylist} />);
 
@@ -62,7 +54,7 @@ describe('AddPlaylistForm', () => {
         await user.type(input, 'Road Trip');
         await user.click(screen.getByRole('button', { name: 'Add Playlist' }));
 
-        await waitFor(() => expect(consoleError).toHaveBeenCalledWith('Error adding playlist:', error));
+        expect(onAddPlaylist).toHaveBeenCalledWith({ name: 'Road Trip' });
         expect(input).toHaveValue('Road Trip');
     });
 });

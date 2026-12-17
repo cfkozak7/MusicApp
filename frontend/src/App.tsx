@@ -1,4 +1,3 @@
-import './App.css'
 import AppLayout from './components/AppLayout'
 import { Navigate, Route, Routes } from 'react-router'
 import LibraryPage from './components/LibraryPage/LibraryPage'

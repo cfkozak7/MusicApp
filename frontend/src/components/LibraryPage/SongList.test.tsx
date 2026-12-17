@@ -24,12 +24,12 @@ describe('SongList', () => {
         vi.restoreAllMocks();
     });
 
-    it('renders songs and the total count', () => {
-        renderSongList();
-
+    it('renders the count and sorts titles without changing the input list', () => {
+        const { container } = renderSongList();
         expect(screen.getByText('2 songs')).toBeInTheDocument();
-        expect(screen.getByText('Road Song')).toBeInTheDocument();
-        expect(screen.getByText('Quiet Morning')).toBeInTheDocument();
+        const titles = Array.from(container.querySelectorAll('.song-title'), element => element.textContent);
+        expect(titles).toEqual(['Quiet Morning', 'Road Song']);
+        expect(songs.map(song => song.title)).toEqual(['Road Song', 'Quiet Morning']);
     });
 
     it('filters songs by title case-insensitively', async () => {
@@ -40,6 +40,10 @@ describe('SongList', () => {
 
         expect(screen.getByText('Road Song')).toBeInTheDocument();
         expect(screen.queryByText('Quiet Morning')).not.toBeInTheDocument();
+        await user.clear(screen.getByRole('searchbox', { name: 'Search songs' }));
+        await user.type(screen.getByRole('searchbox', { name: 'Search songs' }), 'Workout');
+
+        expect(screen.getByText(/No songs match/)).toBeInTheDocument();
     });
 
     it('shows an empty-library message when there are no songs', () => {
@@ -48,12 +52,4 @@ describe('SongList', () => {
         expect(screen.getByText('Your library is empty. Add your first song above.')).toBeInTheDocument();
     });
 
-    it('shows a search-specific message when no songs match', async () => {
-        const user = userEvent.setup();
-
-        renderSongList();
-        await user.type(screen.getByRole('searchbox', { name: 'Search songs' }), 'Workout');
-
-        expect(screen.getByText(/No songs match/)).toBeInTheDocument();
-    });
 });

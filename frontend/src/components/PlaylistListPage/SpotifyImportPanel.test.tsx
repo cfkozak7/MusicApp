@@ -1,10 +1,11 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { getSpotifyPlaylists, importSpotifyPlaylist } from '../../api/spotifyApi';
+import { getSpotifyPlaylists, importSpotifyPlaylist, SpotifyConnectionError } from '../../api/spotifyApi';
 import SpotifyImportPanel from './SpotifyImportPanel';
 
-vi.mock('../../api/spotifyApi', () => ({
+vi.mock('../../api/spotifyApi', async (importOriginal) => ({
+    ...await importOriginal<typeof import('../../api/spotifyApi')>(),
     connectSpotify: vi.fn(),
     getSpotifyPlaylists: vi.fn(),
     importSpotifyPlaylist: vi.fn(),
@@ -26,13 +27,21 @@ describe('SpotifyImportPanel', () => {
         vi.restoreAllMocks();
     });
 
+    it('shows only Connect Spotify when disconnected', async () => {
+        vi.mocked(getSpotifyPlaylists).mockRejectedValue(new SpotifyConnectionError());
+        render(<SpotifyImportPanel onImportComplete={vi.fn()} />);
+        expect(await screen.findByRole('button', { name: 'Connect Spotify' })).toBeEnabled();
+        expect(screen.queryByRole('button', { name: 'Load Playlists' })).not.toBeInTheDocument();
+    });
+
     it('loads Spotify playlists into the selection list', async () => {
-        const user = userEvent.setup();
         vi.mocked(getSpotifyPlaylists).mockResolvedValue(playlists);
 
         render(<SpotifyImportPanel onImportComplete={vi.fn().mockResolvedValue(undefined)} />);
 
-        await user.click(screen.getByRole('button', { name: 'Load Playlists' }));
+        await screen.findByRole('combobox');
+
+        expect(screen.queryByRole('button', { name: 'Connect Spotify' })).not.toBeInTheDocument();
 
         expect(await screen.findByRole('option', { name: 'Road Trip (12 tracks)' })).toBeInTheDocument();
         expect(screen.getByRole('option', { name: 'Quiet Focus (8 tracks)' })).toBeInTheDocument();
@@ -52,7 +61,7 @@ describe('SpotifyImportPanel', () => {
 
         render(<SpotifyImportPanel onImportComplete={onImportComplete} />);
 
-        await user.click(screen.getByRole('button', { name: 'Load Playlists' }));
+        await screen.findByRole('combobox');
         await user.selectOptions(screen.getByLabelText('Playlist to import'), 'spotify-1');
         await user.click(screen.getByRole('button', { name: 'Import Playlist' }));
 
@@ -64,12 +73,10 @@ describe('SpotifyImportPanel', () => {
     });
 
     it('shows an error when loading Spotify playlists fails', async () => {
-        const user = userEvent.setup();
         vi.mocked(getSpotifyPlaylists).mockRejectedValue(new Error('Spotify unavailable'));
 
         render(<SpotifyImportPanel onImportComplete={vi.fn().mockResolvedValue(undefined)} />);
 
-        await user.click(screen.getByRole('button', { name: 'Load Playlists' }));
 
         expect(await screen.findByRole('alert')).toHaveTextContent('Spotify unavailable');
     });
@@ -81,7 +88,7 @@ describe('SpotifyImportPanel', () => {
 
         render(<SpotifyImportPanel onImportComplete={vi.fn().mockResolvedValue(undefined)} />);
 
-        await user.click(screen.getByRole('button', { name: 'Load Playlists' }));
+        await screen.findByRole('combobox');
         await user.selectOptions(screen.getByLabelText('Playlist to import'), 'spotify-2');
         await user.click(screen.getByRole('button', { name: 'Import Playlist' }));
 

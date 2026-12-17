@@ -5,6 +5,11 @@ import { MemoryRouter } from 'react-router';
 import { createPlaylist, deletePlaylist, getPlaylists } from '../../api/playlistApi';
 import PlaylistListPage from './PlaylistListPage';
 
+vi.mock('../../api/spotifyApi', async (importOriginal) => ({
+    ...await importOriginal<typeof import('../../api/spotifyApi')>(),
+    getSpotifyPlaylists: vi.fn().mockResolvedValue([]),
+}));
+
 vi.mock('../../api/playlistApi', () => ({
     createPlaylist: vi.fn(),
     deletePlaylist: vi.fn(),

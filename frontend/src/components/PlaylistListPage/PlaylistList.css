@@ -13,7 +13,7 @@
 .playlist-list-heading span {
     color: var(--ink-muted);
     font-family: var(--font-ui);
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .search-bar {

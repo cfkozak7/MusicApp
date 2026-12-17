@@ -70,8 +70,8 @@ export default function PlaylistSongRow({
             onDragEnd={isDraggable ? handleDragEnd : undefined}
         >
             <div className="playlist-song-details">
-                <div className="playlist-song-title">{song.title}</div>
-                <div className="playlist-song-artist">{song.artists}</div>
+                <div className="playlist-song-title" title={song.title}>{song.title}</div>
+                <div className="playlist-song-artist" title={song.artists}>{song.artists}</div>
             </div>
             {!compact && <div className="playlist-song-album">{song.album || 'Unknown Album'}</div>}
             {!compact && <div className="playlist-song-duration">{minutes}:{seconds}</div>}

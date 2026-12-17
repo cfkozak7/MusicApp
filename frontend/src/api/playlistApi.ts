@@ -35,3 +35,13 @@ export async function deletePlaylist(id: number): Promise<void> {
         throw new Error('Failed to delete playlist');
     }
 }
+
+export async function renamePlaylist(id: number, name: string): Promise<Playlist> {
+    const response = await fetch(`/api/playlists/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name }),
+    });
+    if (!response.ok) throw new Error('Failed to rename playlist. Please try again.');
+    return response.json();
+}

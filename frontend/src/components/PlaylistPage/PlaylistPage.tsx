@@ -9,6 +9,7 @@ import PlaylistSongRow from "./PlaylistSongRow";
 import PlaylistTierList from "./PlaylistTierList";
 import './PlaylistPage.css';
 import PageHeader from "../PageHeader";
+import RenamePlaylistForm from "./RenamePlaylistForm";
 
 
 export default function PlaylistPage() {
@@ -90,8 +91,9 @@ export default function PlaylistPage() {
     }, [playlistID]);
 
     return (
-        <div className="playlist-page">
-            <PageHeader title={playlist?.name ?? 'Playlist'} kicker="Playlist" />
+        <div className={`playlist-page ${activeView === 'tiers' ? 'playlist-page-tier-view' : ''}`}>
+            {playlist ? <RenamePlaylistForm key={playlist.id} playlist={playlist} onRename={setPlaylist} />
+                : <PageHeader title="Playlist" kicker="Playlist" />}
 
             <div className="playlist-view-tabs" role="tablist" aria-label="Playlist views">
                 <button
@@ -118,7 +120,7 @@ export default function PlaylistPage() {
                 <div role="tabpanel" aria-label="Songs">
                     <section className="playlist-add-section" aria-labelledby="add-song-heading">
                         <h2 id="add-song-heading">Add Song</h2>
-                        <AddSongToPlaylistForm onAddSong={handleAddSong}/>
+                        <AddSongToPlaylistForm onAddSong={handleAddSong} playlistSongIds={songs.map((song) => song.id)}/>
                     </section>
 
                     <section className="playlist-tracks-section" aria-labelledby="playlist-tracks-heading">

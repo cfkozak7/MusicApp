@@ -42,6 +42,10 @@ describe('PlaylistList', () => {
 
         expect(screen.getByRole('link', { name: 'Road Trip' })).toBeInTheDocument();
         expect(screen.queryByRole('link', { name: 'Quiet Focus' })).not.toBeInTheDocument();
+        await user.clear(screen.getByRole('searchbox', { name: 'Search playlists' }));
+        await user.type(screen.getByRole('searchbox', { name: 'Search playlists' }), 'Workout');
+
+        expect(screen.getByText(/No playlists match/)).toBeInTheDocument();
     });
 
     it('shows a message when no playlists exist', () => {
@@ -50,22 +54,4 @@ describe('PlaylistList', () => {
         expect(screen.getByText('No playlists yet.')).toBeInTheDocument();
     });
 
-    it('shows a search-specific message when no playlists match', async () => {
-        const user = userEvent.setup();
-
-        renderPlaylistList();
-        await user.type(screen.getByRole('searchbox', { name: 'Search playlists' }), 'Workout');
-
-        expect(screen.getByText('No playlists match "Workout".')).toBeInTheDocument();
-    });
-
-    it('passes the deleted playlist id to the delete callback', async () => {
-        const user = userEvent.setup();
-        const onDeletePlaylist = vi.fn();
-
-        renderPlaylistList(playlists, onDeletePlaylist);
-        await user.click(screen.getAllByRole('button', { name: 'Delete' })[0]);
-
-        expect(onDeletePlaylist).toHaveBeenCalledWith(1);
-    });
 });

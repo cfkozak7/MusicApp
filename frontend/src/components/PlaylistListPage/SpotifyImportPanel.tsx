@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { connectSpotify, getSpotifyPlaylists, importSpotifyPlaylist } from "../../api/spotifyApi";
+import { useEffect, useState } from "react";
+import { connectSpotify, getSpotifyPlaylists, importSpotifyPlaylist, SpotifyConnectionError } from "../../api/spotifyApi";
 import type { SpotifyPlaylist } from "../../types/SpotifyPlaylist";
 import './SpotifyImportPanel.css';
 
@@ -13,19 +13,29 @@ export default function SpotifyImportPanel({ onImportComplete }: SpotifyImportPa
     const [isLoading, setIsLoading] = useState(false);
     const [status, setStatus] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
+    const [connected, setConnected] = useState(false);
+    const [isCheckingConnection, setIsCheckingConnection] = useState(true);
 
-    async function handleLoadPlaylists() {
-        try {
-            setIsLoading(true);
-            setError(null);
-            setStatus(null);
-            setPlaylists(await getSpotifyPlaylists());
-        } catch (loadError) {
-            setError(loadError instanceof Error ? loadError.message : 'Failed to load Spotify playlists.');
-        } finally {
-            setIsLoading(false);
+    useEffect(() => {
+        let active = true;
+        async function checkConnection() {
+            try {
+                const result = await getSpotifyPlaylists();
+                if (active) {
+                    setPlaylists(result);
+                    setConnected(true);
+                }
+            } catch (loadError) {
+                if (active && !(loadError instanceof SpotifyConnectionError)) {
+                    setError(loadError instanceof Error ? loadError.message : 'Failed to load Spotify playlists.');
+                }
+            } finally {
+                if (active) setIsCheckingConnection(false);
+            }
         }
-    }
+        checkConnection();
+        return () => { active = false; };
+    }, []);
 
     async function handleImport() {
         if (!selectedPlaylistId) {
@@ -50,25 +60,22 @@ export default function SpotifyImportPanel({ onImportComplete }: SpotifyImportPa
         <section className="spotify-import-panel" aria-labelledby="spotify-import-heading">
             <div>
                 <h2 id="spotify-import-heading">Spotify</h2>
-                <p>Connect Spotify to import one of your playlists.</p>
+                <p>{connected ? 'Spotify is connected. Choose a playlist to import.' : 'Connect Spotify to import one of your playlists.'}</p>
             </div>
-            <div className="spotify-import-actions">
-                <button className="button button-secondary" type="button" onClick={connectSpotify}>
-                    Connect Spotify
-                </button>
-                <button className="button button-secondary" type="button" onClick={handleLoadPlaylists} disabled={isLoading}>
-                    {isLoading ? 'Loading...' : 'Load Playlists'}
-                </button>
-            </div>
-            {playlists.length > 0 && (
+            {isCheckingConnection && <p role="status">Loading Spotify playlists...</p>}
+            {!connected && !isCheckingConnection && <div className="spotify-import-actions">
+                <button className="button button-secondary" type="button" onClick={connectSpotify}>Connect Spotify</button>
+            </div>}
+            {connected && (
                 <div className="spotify-import-selection">
-                    <label htmlFor="spotify-playlist">Playlist to import</label>
                     <select
                         id="spotify-playlist"
+                        aria-label="Playlist to import"
+                        disabled={isLoading || playlists.length === 0}
                         value={selectedPlaylistId}
                         onChange={(event) => setSelectedPlaylistId(event.target.value)}
                     >
-                        <option value="">Choose a playlist</option>
+                        <option value="">{playlists.length === 0 ? 'No Spotify playlists found' : 'Choose a playlist'}</option>
                         {playlists.map((playlist) => (
                             <option key={playlist.spotifyId} value={playlist.spotifyId}>
                                 {playlist.name} ({playlist.trackCount} tracks)

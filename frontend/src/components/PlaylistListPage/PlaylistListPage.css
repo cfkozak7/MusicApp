@@ -4,7 +4,7 @@
 }
 
 .playlist-status {
-    margin: 0;
+    margin: 0 0 20px;
     padding: 18px;
     border: 1px solid var(--line);
     border-radius: var(--radius-md);

@@ -72,7 +72,7 @@ export default function LibraryPage() {
 
   return (
     <div className="library-page">
-      <PageHeader title="Library" />
+      <PageHeader title="Songs" />
       <AddSongForm onAddSong={handleAddSong} />
       <SongList songs={songs} onDeleteSong={handleDeleteSong} onEditSong={handleEditSong} />
     </div>

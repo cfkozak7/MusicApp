@@ -59,6 +59,19 @@ describe('AddSongToPlaylistForm', () => {
         expect(select).toHaveValue('');
     });
 
+    it('updates available options as playlist membership changes', async () => {
+        const onAddSong = vi.fn();
+        const { rerender } = render(<AddSongToPlaylistForm onAddSong={onAddSong} playlistSongIds={[1]} />);
+        expect(await screen.findByRole('option', { name: 'Second Song' })).toBeInTheDocument();
+        expect(screen.queryByRole('option', { name: 'First Song' })).not.toBeInTheDocument();
+        rerender(<AddSongToPlaylistForm onAddSong={onAddSong} playlistSongIds={[1, 2]} />);
+        expect(screen.queryByRole('option', { name: 'Second Song' })).not.toBeInTheDocument();
+        expect(screen.getByRole('option', { name: 'No songs available to add' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Add to Playlist' })).toBeDisabled();
+        rerender(<AddSongToPlaylistForm onAddSong={onAddSong} playlistSongIds={[2]} />);
+        expect(screen.getByRole('option', { name: 'First Song' })).toBeInTheDocument();
+    });
+
     it('does not submit when no song is selected', async () => {
         const user = userEvent.setup();
         const onAddSong = vi.fn().mockResolvedValue(undefined);

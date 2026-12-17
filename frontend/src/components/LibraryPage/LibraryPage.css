@@ -17,14 +17,14 @@
 
 .library-list-heading h2 {
     margin: 0;
-    font-size: 28px;
+    font-size: 25px;
     letter-spacing: -0.03em;
 }
 
 .song-count {
     color: var(--ink-muted);
     font-family: var(--font-ui);
-    font-size: 13px;
+    font-size: 14px;
 }
 
 @media (max-width: 600px) {

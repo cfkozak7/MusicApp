@@ -37,7 +37,7 @@
     margin-bottom: 6px;
     color: var(--ink-muted);
     font-family: var(--font-ui);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -48,19 +48,21 @@
 }
 
 .playlist-form button {
-    min-height: 42px;
+    min-height: 44px;
     border: 1px solid var(--accent);
     border-radius: var(--radius-sm);
-    padding: 8px 18px;
+    padding: 10px 16px;
     color: var(--surface);
     background: var(--accent);
     cursor: pointer;
     font-family: var(--font-ui);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
 }
 
 @media (max-width: 600px) {
+    .add-playlist-form { padding: 18px; }
+
     .playlist-form {
         align-items: stretch;
         flex-direction: column;

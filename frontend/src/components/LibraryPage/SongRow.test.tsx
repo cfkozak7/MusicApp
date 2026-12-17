@@ -18,16 +18,13 @@ describe('SongRow', () => {
     });
 
     it('renders song details and formats the duration', () => {
-        render(<SongRow song={song} onDelete={vi.fn()} onEdit={vi.fn()} />);
+        const { rerender } = render(<SongRow song={song} onDelete={vi.fn()} onEdit={vi.fn()} />);
 
         expect(screen.getByText('Road Song')).toBeInTheDocument();
         expect(screen.getByText('The Travelers')).toBeInTheDocument();
         expect(screen.getByText('Open Roads')).toBeInTheDocument();
         expect(screen.getByText('4:05')).toBeInTheDocument();
-    });
-
-    it('uses a fallback when the song has no album', () => {
-        render(
+        rerender(
             <SongRow
                 song={{ ...song, album: undefined }}
                 onDelete={vi.fn()}

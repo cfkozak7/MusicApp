@@ -2,10 +2,15 @@
     display: grid;
     gap: 14px;
     margin-bottom: 28px;
-    padding: 20px;
+    padding: 24px;
     border: 1px solid var(--line);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     background: var(--surface-muted);
+    box-shadow: var(--shadow-soft);
+}
+
+.spotify-import-panel h2 {
+    font-size: 25px;
 }
 
 .spotify-import-panel h2,
@@ -15,6 +20,13 @@
 
 .spotify-import-panel p {
     color: var(--ink-muted);
+    font-size: 18px;
+}
+
+.spotify-import-panel .button {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 14px;
 }
 
 .spotify-import-actions,
@@ -26,7 +38,10 @@
 }
 
 .spotify-import-selection select {
-    min-width: 240px;
+    min-height: 44px;
+    flex: 1;
+    min-width: 0;
+    width: 100%;
     padding: 9px 10px;
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
@@ -40,4 +55,9 @@
 
 .spotify-import-error {
     color: var(--danger) !important;
+}
+
+@media (max-width: 600px) {
+    .spotify-import-panel { padding: 18px; }
+    .spotify-import-selection { align-items: stretch; flex-direction: column; }
 }
